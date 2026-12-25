@@ -57,7 +57,7 @@ The [results page](docs/results.md) has the full numbers, error breakdown and ex
 Only the training and evaluation code in `ml/` exists today.
 
 ```mermaid
-flowchart LR
+flowchart TD
     phone["Phone browser<br/>Next.js"] -->|signed upload| s3[("AWS S3")]
     phone --> api["API<br/>NestJS"]
     api --> sqs["AWS SQS"]
