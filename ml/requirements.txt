@@ -2,5 +2,6 @@
 transformers>=5.0
 pillow
 numpy
+pycocotools
 scipy
 pytest
