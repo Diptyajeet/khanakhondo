@@ -1,0 +1,48 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data, video and model weights: never commit
+/data/
+ml/data/
+ml/runs/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.gpx
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.zip
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+dist/
+coverage/
+
+# Java
+target/
+build/
+.gradle/
+*.osm.pbf
+graph-cache/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
