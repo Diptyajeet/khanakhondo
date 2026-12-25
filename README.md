@@ -123,3 +123,8 @@ These rules apply to filming now and to the app as it is built:
 - **[D-FINE](https://github.com/Peterande/D-FINE)** by Peng et al., Apache-2.0.
 - **[OpenStreetMap](https://www.openstreetmap.org/copyright)** contributors, ODbL, for
   road names and the pilot area.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The example images in `docs/results/`
+are not: they stay under CC BY-SA 4.0, as credited above.
