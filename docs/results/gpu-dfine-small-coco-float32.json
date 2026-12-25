@@ -1,0 +1,21 @@
+{
+  "gpu": "AMD Radeon RX 9070 XT",
+  "torch": "2.15.0+rocm10.2.0",
+  "python": "3.14.7",
+  "os": "Windows-11-10.0.26200-SP0",
+  "workload": "ustc-community/dfine-small-coco",
+  "image_size": 640,
+  "precision": "float32",
+  "runs": [
+    {
+      "device": "cuda",
+      "batch": 8,
+      "timed_steps": 40,
+      "images_per_second": 23.6,
+      "peak_memory_gb": 4.75,
+      "all_losses_finite": true,
+      "first_loss": 204.734,
+      "last_loss": 27.833
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "gpu": "AMD Radeon RX 9070 XT",
+  "torch": "2.15.0+rocm10.2.0",
+  "python": "3.14.7",
+  "os": "Windows-11-10.0.26200-SP0",
+  "workload": "resnet50",
+  "image_size": 224,
+  "precision": "bfloat16 autocast",
+  "runs": [
+    {
+      "device": "cuda",
+      "batch": 64,
+      "timed_steps": 40,
+      "images_per_second": 370.3,
+      "peak_memory_gb": 3.28,
+      "all_losses_finite": true,
+      "first_loss": 2.46,
+      "last_loss": 0.0
+    },
+    {
+      "device": "cpu",
+      "batch": 8,
+      "timed_steps": 3,
+      "images_per_second": 17.0,
+      "peak_memory_gb": null,
+      "all_losses_finite": true,
+      "first_loss": 2.617,
+      "last_loss": 0.431
+    }
+  ]
+}
