@@ -1,0 +1,43 @@
+{
+  "country": "India",
+  "split": {
+    "similarity": 0.96,
+    "val_fraction": 0.15,
+    "seed": 2022,
+    "groups": 6555,
+    "images_in_shared_groups": 1463,
+    "largest_group": 404
+  },
+  "labelled_images": 7706,
+  "images_missing_labels": 0,
+  "labels_missing_images": 0,
+  "official_test_images_unlabelled": 1959,
+  "image_sizes": {
+    "720x720": 7706
+  },
+  "all_label_counts": {
+    "D00": 1555,
+    "D01": 179,
+    "D0w0": 1,
+    "D10": 68,
+    "D11": 45,
+    "D20": 2021,
+    "D40": 3187,
+    "D43": 57,
+    "D44": 1062,
+    "D50": 28
+  },
+  "pothole_boxes_dropped_as_empty": 0,
+  "train": {
+    "images": 6550,
+    "images_with_potholes": 1290,
+    "images_without_potholes": 5260,
+    "potholes": 2682
+  },
+  "val": {
+    "images": 1156,
+    "images_with_potholes": 240,
+    "images_without_potholes": 916,
+    "potholes": 505
+  }
+}
