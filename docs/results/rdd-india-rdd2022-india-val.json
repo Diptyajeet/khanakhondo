@@ -1,0 +1,134 @@
+{
+  "run": "rdd-india",
+  "dataset": "rdd2022-india-val",
+  "images": 1156,
+  "potholes": 505,
+  "ap50": 0.4755,
+  "threshold_chosen_on": "rdd2022-india-val",
+  "at_chosen_threshold": {
+    "threshold": 0.5477,
+    "precision": 0.7083,
+    "recall": 0.3366,
+    "correct_detections": 170,
+    "false_detections": 70,
+    "missed_potholes": 335,
+    "pothole_free_images": 916,
+    "pothole_free_images_with_false_detections": 17
+  },
+  "errors_at_chosen_threshold": {
+    "false_detections": {
+      "overlaps_a_pothole_loosely": 33,
+      "duplicate": 5,
+      "no_pothole_there": 32
+    },
+    "recall_by_width": {
+      "under_50px": {
+        "found": 26,
+        "labelled": 116,
+        "recall": 0.2241
+      },
+      "50_to_100px": {
+        "found": 62,
+        "labelled": 170,
+        "recall": 0.3647
+      },
+      "over_100px": {
+        "found": 82,
+        "labelled": 219,
+        "recall": 0.3744
+      }
+    }
+  },
+  "at_other_thresholds": [
+    {
+      "threshold": 0.1,
+      "precision": 0.0349,
+      "recall": 0.8594,
+      "correct_detections": 434,
+      "false_detections": 11984,
+      "missed_potholes": 71,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 496
+    },
+    {
+      "threshold": 0.2,
+      "precision": 0.119,
+      "recall": 0.7327,
+      "correct_detections": 370,
+      "false_detections": 2740,
+      "missed_potholes": 135,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 223
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.269,
+      "recall": 0.6376,
+      "correct_detections": 322,
+      "false_detections": 875,
+      "missed_potholes": 183,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 115
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.4401,
+      "recall": 0.5168,
+      "correct_detections": 261,
+      "false_detections": 332,
+      "missed_potholes": 244,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 57
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.6317,
+      "recall": 0.3941,
+      "correct_detections": 199,
+      "false_detections": 116,
+      "missed_potholes": 306,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 26
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.774,
+      "recall": 0.2713,
+      "correct_detections": 137,
+      "false_detections": 40,
+      "missed_potholes": 368,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 10
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.9195,
+      "recall": 0.1584,
+      "correct_detections": 80,
+      "false_detections": 7,
+      "missed_potholes": 425,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 2
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.9375,
+      "recall": 0.0297,
+      "correct_detections": 15,
+      "false_detections": 1,
+      "missed_potholes": 490,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 0
+    },
+    {
+      "threshold": 0.9,
+      "precision": null,
+      "recall": 0.0,
+      "correct_detections": 0,
+      "false_detections": 0,
+      "missed_potholes": 505,
+      "pothole_free_images": 916,
+      "pothole_free_images_with_false_detections": 0
+    }
+  ]
+}

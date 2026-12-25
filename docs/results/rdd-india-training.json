@@ -1,0 +1,114 @@
+{
+  "settings": {
+    "name": "rdd-india",
+    "country": "India",
+    "epochs": 16,
+    "batch": 16,
+    "lr": 0.0002,
+    "backbone_lr": 4e-05,
+    "workers": 6,
+    "seed": 2022,
+    "limit": null
+  },
+  "base": "ustc-community/dfine-small-coco",
+  "revision": "f79e65b5fbb33ceb9d3ebba042955d7410c608f8",
+  "epochs": [
+    {
+      "epoch": 1,
+      "loss": 24.974,
+      "val_ap50": 0.0159,
+      "minutes": 3.1
+    },
+    {
+      "epoch": 2,
+      "loss": 20.374,
+      "val_ap50": 0.2424,
+      "minutes": 5.6
+    },
+    {
+      "epoch": 3,
+      "loss": 18.707,
+      "val_ap50": 0.3247,
+      "minutes": 8.2
+    },
+    {
+      "epoch": 4,
+      "loss": 18.425,
+      "val_ap50": 0.3675,
+      "minutes": 13.8
+    },
+    {
+      "epoch": 5,
+      "loss": 17.996,
+      "val_ap50": 0.3886,
+      "minutes": 17.0
+    },
+    {
+      "epoch": 6,
+      "loss": 17.598,
+      "val_ap50": 0.4054,
+      "minutes": 20.0
+    },
+    {
+      "epoch": 7,
+      "loss": 17.539,
+      "val_ap50": 0.4268,
+      "minutes": 25.9
+    },
+    {
+      "epoch": 8,
+      "loss": 17.167,
+      "val_ap50": 0.4407,
+      "minutes": 28.5
+    },
+    {
+      "epoch": 9,
+      "loss": 16.994,
+      "val_ap50": 0.4539,
+      "minutes": 31.4
+    },
+    {
+      "epoch": 10,
+      "loss": 16.958,
+      "val_ap50": 0.4622,
+      "minutes": 35.7
+    },
+    {
+      "epoch": 11,
+      "loss": 16.731,
+      "val_ap50": 0.4686,
+      "minutes": 44.9
+    },
+    {
+      "epoch": 12,
+      "loss": 16.579,
+      "val_ap50": 0.4755,
+      "minutes": 48.9
+    },
+    {
+      "epoch": 13,
+      "loss": 16.159,
+      "val_ap50": 0.474,
+      "minutes": 52.3
+    },
+    {
+      "epoch": 14,
+      "loss": 16.197,
+      "val_ap50": 0.4735,
+      "minutes": 54.6
+    },
+    {
+      "epoch": 15,
+      "loss": 16.264,
+      "val_ap50": 0.4722,
+      "minutes": 56.9
+    },
+    {
+      "epoch": 16,
+      "loss": 15.999,
+      "val_ap50": 0.4729,
+      "minutes": 59.2
+    }
+  ],
+  "best_epoch": 12
+}

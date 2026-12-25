@@ -57,7 +57,7 @@ A lower threshold is not usable, because at 0.95 one group swallows 1,088 images
 **Treat RDD2022 validation scores as optimistic. The Kolkata test set, split by
 road, is the real measure.**
 
-## 4. Detector: D-FINE-S recommended (waiting for approval)
+## 4. Detector: D-FINE-S (approved 2026-12-25)
 
 | | D-FINE-S | RT-DETRv2-S | YOLOX-S | RF-DETR-S |
 |---|---|---|---|---|
@@ -87,6 +87,14 @@ Sources: [D-FINE](https://github.com/Peterande/D-FINE),
 [RT-DETRv2-S weights](https://huggingface.co/PekingU/rtdetr_v2_r18vd),
 [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX),
 [RF-DETR](https://github.com/roboflow/rf-detr).
+
+## 5. Training settings that differ from the library defaults (2026-12-25)
+
+- **Starting confidence 1%.** The default for one class is 50% on all 300 candidate
+  boxes. That gave a loss near 1,000 and an AP50 of 0 in a short trial.
+- **`use_kernels=False`.** By default the library looks online for optional GPU code
+  whenever the model switches between training and evaluation. That stalled runs and
+  would load remote code, so it is off.
 
 ## Open
 
