@@ -40,6 +40,11 @@ kernel compilation gave 30.6 for D-FINE-S and 5.9 for RT-DETRv2-S (bfloat16).
 
 Another 1,959 test images have no public labels.
 
+**Label quality:** in a look at 8 validation images, the boxes lined up with the
+images, but some covered wide patches of rough surface and not a distinct hole.
+The Kolkata labelling rules are stricter, so expect some mismatch until the model
+is fine-tuned on local footage.
+
 ## 3. Split RDD2022 by visual similarity (2026-12-25)
 
 **Decided.** The brief says to split by road, but RDD2022 has no road or GPS
