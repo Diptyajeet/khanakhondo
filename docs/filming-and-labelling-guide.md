@@ -11,6 +11,23 @@
   used for training or for choosing settings. Do not swap them later.
 - A road belongs to one list only, including repeat trips and the other direction.
 
+**Suggested Salt Lake roads.** Names are from OpenStreetMap; their condition has not
+been checked. If a road turns out to be unsuitable, swap it before labelling and
+before the model has seen any of it.
+
+| Test | Tune |
+|---|---|
+| 2nd Avenue | 1st Avenue |
+| 3rd Cross Road | 4th Avenue |
+| 5th Cross Road | 2nd Cross Road |
+| Broadway Road | 4th Cross Road |
+| Ring Road (Sector V) | 7th Cross Road |
+| One lane inside a block | Street Number 13 (Sector V) |
+| | One lane inside a different block |
+
+Test and tune roads cross each other. Leave out frames within about 50 m of those
+crossings, so the same potholes do not appear in both lists.
+
 ## Filming
 
 - Hold or mount the phone in landscape, facing forward, with the road filling the

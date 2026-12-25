@@ -19,5 +19,8 @@ Setup and commands are in [ml/README.md](ml/README.md).
 
 ## Credits
 
+Road names and the pilot area: © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+contributors, ODbL.
+
 Training data: [RDD2022](https://github.com/sekilab/RoadDamageDetector) by Arya
 et al., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

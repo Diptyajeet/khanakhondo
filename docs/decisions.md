@@ -96,6 +96,9 @@ Sources: [D-FINE](https://github.com/Peterande/D-FINE),
   whenever the model switches between training and evaluation. That stalled runs and
   would load remote code, so it is off.
 
-## Open
+## 6. Pilot area: Salt Lake, Sectors I to V (2026-12-25)
 
-- Pilot area: not chosen. It will be set as `PILOT_BBOX`.
+**Decided.** `PILOT_BBOX=88.395,22.558,88.441,22.602`, about 4.7 by 4.9 km. It was
+drawn around Salt Lake's main roads in OpenStreetMap, because the official
+Bidhannagar boundary covers a much larger area. Being a rectangle, it also takes
+in small parts of neighbouring areas such as Ultadanga.
