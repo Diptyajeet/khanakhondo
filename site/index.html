@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khanakhondo</title>
+<meta name="description" content="An open project to find potholes in ordinary road video, map them and suggest smoother routes. Pilot area: Salt Lake, Kolkata.">
+<meta property="og:title" content="Khanakhondo">
+<meta property="og:description" content="Finding Kolkata's potholes from ordinary road video. Early development.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--sky:#7fcdf0;--ink:#17191e;--road:#26282e;--taxi:#ffc91f;--red:#e02d1b;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.55 "Anek Bangla",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;font-weight:800;max-width:25ch;text-wrap:balance}
+h2{font-size:clamp(29px,3.8vw,42px);line-height:1.1;font-weight:800;max-width:24ch;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;font-weight:600}
+.lead{font-size:19px;max-width:58ch;margin-top:16px}
+header{background:var(--sky);padding-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+header .in{position:relative;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,4vw,52px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+nav .name{font-size:23px;font-weight:800;text-decoration:none;margin-right:auto}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{min-height:48px;padding:11px 22px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.art{display:block;width:100%;height:max(300px,38.4vw);margin-top:clamp(-90px,-5vw,-10px)}
+.try{background:var(--taxi)}
+.dial{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
+label{font-weight:600;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:4px 0 0;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+.say{font-size:clamp(23px,2.6vw,30px);line-height:1.25;font-weight:600;margin-top:22px;min-height:5em}
+.bar{margin-bottom:34px}
+.bar p{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.bar b{font-size:42px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.track{position:relative;height:30px;background:#fff;margin-top:4px}
+.fill{height:100%;background:var(--road);transition:width .2s}
+.goal{position:absolute;top:-7px;bottom:-7px;width:4px;background:var(--red)}
+.bar small{display:block;font-size:15px;margin-top:10px}
+.note{font-size:16px;max-width:72ch;margin-top:12px}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin-top:32px}
+figure{margin:0}
+.pic{aspect-ratio:1;background-size:500% 200%}
+figcaption{font-size:16px;line-height:1.4;margin-top:10px}
+.key{font-weight:600}.key i{display:inline-block;width:18px;height:14px;border:3px solid;margin:0 6px 0 0;vertical-align:-1px}
+.key span{margin-right:20px;white-space:nowrap}
+.sub{margin-top:44px}
+.plan{background:var(--road);color:#fff}
+ol{list-style:none;margin:36px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 150px;gap:6px 28px;padding:20px 0;border-top:1px solid #5c606b}
+li span{justify-self:end;font-weight:600}
+li.now span{background:var(--taxi);color:var(--ink);padding:1px 12px;border-radius:4px;align-self:start}
+.rules{background:var(--sky)}
+.rules ul{margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none}
+.rules li{display:block;border:0;padding:0}
+.rules li p{margin-top:6px}
+footer{font-size:16px}
+footer p{max-width:80ch;margin-top:12px}
+@media(max-width:760px){
+ .two,.dial,.rules ul{grid-template-columns:minmax(0,1fr)}
+ .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ li{grid-template-columns:minmax(0,1fr)}li span{justify-self:start}
+ nav .name{flex-basis:100%}
+ .say{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <nav aria-label="Main">
+   <a class="name" href="#top" id="top">Khanakhondo</a>
+   <a href="#results">Results</a><a href="#examples">Examples</a><a href="#plan">Plan</a>
+   <a href="https://github.com/Diptyajeet/khanakhondo">GitHub</a>
+  </nav>
+  <h1>Finding Kolkata’s potholes from ordinary road video</h1>
+  <div class="two"><p class="lead"><span lang="bn">খানাখন্দ</span> (khanakhondo) means the potholes and pits in a road. The aim is to film roads from a phone, map the damage and suggest smoother routes, starting in Salt Lake.</p>
+  <p class="lead"><strong>Early development:</strong> the first detector is trained and measured. There is no pothole map or route planner yet.</p></div>
+  <div class="go"><a href="#results">Try the results</a><a href="https://github.com/Diptyajeet/khanakhondo">View the code</a></div>
+ </div>
+ <svg class="art" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A yellow Kolkata taxi with a phone on its windscreen, filming a pothole in the road ahead">
+  <defs>
+   <linearGradient id="w" x2="0" y2="1"><stop stop-color="#bfe9fb"/><stop offset="1" stop-color="#5fb4dc"/></linearGradient>
+   <linearGradient id="t" x2="0" y2="1"><stop stop-color="#ffd84d"/><stop offset="1" stop-color="#f7b500"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#57b2dc" stroke-width="7">
+   <path d="M-20 262Q130 235 268 84Q420 226 600 226T932 84Q1070 235 1220 262"/>
+   <path d="M-20 296H1220" stroke-width="12"/>
+   <path d="M268 70V330M292 70V330M908 70V330M932 70V330M268 120h24M268 170h24M268 220h24M908 120h24M908 170h24M908 220h24"/>
+   <path stroke-width="4" d="M60 246V296M120 214V296M180 172V296M230 126V296M340 146V296M400 186V296M460 209V296M520 221V296M580 226V296M640 226V296M700 221V296M760 206V296M820 180V296M870 143V296M970 126V296M1020 172V296M1080 214V296M1140 246V296"/>
+   <path stroke-width="4" d="M120 214L180 296L230 126M340 146L400 296L460 209L520 296L580 226L640 296L700 221L760 296L820 180L870 296M970 126L1020 296L1080 214"/>
+  </g>
+  <path d="M-20 306h1240v40H-20z" fill="#3f9cc8"/>
+  <g fill="#fff"><path d="M-20 312h1240v7H-20z"/><path d="M0 312h12v34H0zM100 312h12v34h-12zM200 312h12v34h-12zM300 312h12v34h-12zM400 312h12v34h-12zM500 312h12v34h-12zM600 312h12v34h-12zM700 312h12v34h-12zM800 312h12v34h-12zM900 312h12v34h-12zM1000 312h12v34h-12zM1100 312h12v34h-12z"/></g>
+  <path d="M-20 344H690q10 0 16 9 10 26 34 27 14 9 32 4 26-3 32-26 5-14 18-14h398v120H-20z" fill="#26282e"/>
+  <path d="M-20 398H1220v64H-20z" fill="#8b6a4c"/><path d="M-20 398H1220v13H-20z" fill="#b08c68"/>
+  <g fill="#6d5139"><ellipse cx="90" cy="436" rx="22" ry="8"/><ellipse cx="330" cy="430" rx="15" ry="6"/><ellipse cx="560" cy="442" rx="26" ry="8"/><ellipse cx="800" cy="432" rx="17" ry="7"/><ellipse cx="1040" cy="440" rx="24" ry="8"/></g>
+  <path d="M711 362h89q-7 19-28 21-18 5-32-4-21-1-29-17z" fill="url(#w)"/>
+  <path d="M566 237L692 318H824V392H692z" fill="#fff" opacity=".38"/>
+  <path d="M692 318H824V392H692z" fill="none" stroke="#e02d1b" stroke-width="6"/>
+  <path d="M689 288h94v30h-94z" fill="#e02d1b"/><text x="699" y="310" fill="#fff" font-family="Anek Bangla,sans-serif" font-weight="600" font-size="21">Pothole</text>
+  <ellipse cx="492" cy="346" rx="176" ry="7" fill="#101115"/>
+  <path d="M322 326q-8-40 10-52 28-10 66-12 22-46 50-50 52-7 92 2 22 8 40 48 48 2 66 16 14 12 12 44l-4 8H326z" fill="url(#t)"/>
+  <path d="M322 306h336q1 10-1 16l-3 8H326l-4-4z" fill="#dc9500"/>
+  <path d="M418 260q14-30 34-34l34-2v36zM498 224q28-1 36 3 14 7 25 33h-61z" fill="#254350"/>
+  <path d="M428 252q12-20 26-22l10-1-20 31h-22zM508 229h14l-10 31h-6z" fill="#7fb6cc"/>
+  <path d="M492 260v62M406 262q-6 30 4 60M572 262q8 24 0 44" fill="none" stroke="#c98900" stroke-width="3"/>
+  <path d="M326 292H658" stroke="#1d5fa0" stroke-width="6"/>
+  <path d="M474 274h13M556 274h12" stroke="#6b4a00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M466 198h52v13h-52z" fill="#fff"/><text x="492" y="209" text-anchor="middle" font-family="Anek Bangla,sans-serif" font-size="12" font-weight="800" fill="#17191e">TAXI</text>
+  <circle cx="648" cy="288" r="9" fill="#fff6d0" stroke="#b77d00" stroke-width="3"/><path d="M324 280h8v18h-8z" fill="#e02d1b"/>
+  <path d="M316 318h34v8h-34zM632 318h36v8h-36z" fill="#d9dee2"/>
+  <path d="M556 226l12-3 9 25-12 4z" fill="#17191e"/><circle cx="570" cy="232" r="3" fill="#fff"/>
+  <g><circle cx="390" cy="324" r="25" fill="#101115"/><circle cx="390" cy="324" r="12" fill="#d9dee2"/><circle cx="390" cy="324" r="4" fill="#5b6068"/><circle cx="606" cy="324" r="25" fill="#101115"/><circle cx="606" cy="324" r="12" fill="#d9dee2"/><circle cx="606" cy="324" r="4" fill="#5b6068"/></g>
+ </svg>
+</header>
+<main>
+<section class="band try" id="results"><div class="in">
+ <h2>The first detector still misses too many potholes</h2>
+ <p class="lead">Every detector has to choose how sure it must be before reporting a pothole. Move the slider to see what that costs on 1,156 test images from Indian roads.</p>
+ <div class="dial">
+  <div>
+   <label for="sure">How sure must it be? <output id="val" for="sure">0.55</output></label>
+   <input type="range" id="sure" min="0" max="0" value="0" step="1" disabled>
+   <div class="ends"><span>Report more</span><span>Report less</span></div>
+   <p class="say" id="say" aria-live="polite">It finds 170 of 505 labelled potholes and raises 70 false alarms.</p>
+  </div>
+  <div>
+   <div class="bar"><p>Reports that are right <b id="pn">71%</b></p><div class="track"><div class="fill" id="pf" style="width:70.8%"></div><div class="goal" style="left:70%"></div></div><small>Precision. Red line: goal of 70% on Kolkata roads</small></div>
+   <div class="bar"><p>Potholes it finds <b id="rn">34%</b></p><div class="track"><div class="fill" id="rf" style="width:33.7%"></div><div class="goal" style="left:50%"></div></div><small>Recall. Red line: goal of 50% on Kolkata roads</small></div>
+  </div>
+ </div>
+ <p class="note"><strong>No setting meets both goals.</strong> These scores are also optimistic: the setting was chosen on the same images, and some roads may appear in both training and testing. The detector has not been tested on Kolkata roads yet.</p>
+ <p class="note"><a href="https://github.com/Diptyajeet/khanakhondo/blob/main/docs/results.md">Read the full results</a></p>
+</div></section>
+<section class="band" id="examples"><div class="in">
+ <h2>What it gets right, and what it gets wrong</h2>
+ <p class="lead key"><span style="color:#c92312"><i></i>Detector</span><span style="color:#08790f"><i style="border-color:#0c0"></i>Human label</span></p>
+ <h3 class="sub">Found</h3><div class="pics" id="good"></div>
+ <h3 class="sub">Mistakes</h3><div class="pics" id="bad"></div>
+ <p class="note">Pictures: <a href="https://github.com/sekilab/RoadDamageDetector">RDD2022</a> by Arya et al., cropped with boxes added, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The reasons are judgements from looking at the pictures.</p>
+</div></section>
+<section class="band plan" id="plan"><div class="in">
+ <h2>From one video to a smoother route</h2>
+ <p class="lead">Each stage has to work before the next one starts. The app waits until the detector is good enough.</p>
+ <ol>
+  <li class="now"><h3>Detect potholes</h3><p>Film and label Salt Lake roads, then retrain the detector and test it there.</p><span>In progress</span></li>
+  <li><h3>Turn video into a map</h3><p>Combine the video with its GPS track to place each pothole once, and record which roads were checked.</p><span>Not started</span></li>
+  <li><h3>Open the app</h3><p>Upload a drive from a phone browser and see the results on a public map.</p><span>Not started</span></li>
+  <li><h3>Compare routes</h3><p>Show the fastest route beside the smoothest, and say when a road has not been surveyed.</p><span>Not started</span></li>
+  <li><h3>Report water</h3><p>Avoid roads that people report as flooded.</p><span>Not started</span></li>
+ </ol>
+</div></section>
+<section class="band rules"><div class="in">
+ <h2>Rules for filming and sharing</h2>
+ <ul>
+  <li><h3>Passengers film</h3><p>The driver never handles the phone.</p></li>
+  <li><h3>People stay private</h3><p>Audio is removed. Faces and number plates in our own footage are blurred before any image is shared.</p></li>
+  <li><h3>No promise of safety</h3><p>A route can have fewer known potholes. It is never described as safe.</p></li>
+ </ul>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+ <h2>The work is open</h2>
+ <p>Code, decisions and measurements are on <a href="https://github.com/Diptyajeet/khanakhondo">GitHub</a> under the MIT licence. Example pictures are under CC BY-SA 4.0.</p>
+ <p>Built with <a href="https://github.com/Peterande/D-FINE">D-FINE</a> by Peng et al. (Apache-2.0) and the RDD2022 dataset by Arya et al.</p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const show=(id,sheet,list)=>$(id).innerHTML=list.map(([n,text])=>{
+ const i=n-1;
+ return `<figure><div class="pic" role="img" aria-label="Road picture with boxes. ${text}" style="background-image:url(${sheet}.jpg);background-position:${i%5*25}% ${i>4?100:0}%"></div><figcaption>${text}</figcaption></figure>`;
+}).join('');
+show('good','good',[[3,'Several broken patches on one stretch'],[6,'A wide worn area beside a barrier'],[9,'A single hole at the road’s edge'],[10,'A dark patch in low light']]);
+show('bad','failures',[[1,'One box around three separate holes'],[4,'Looks like real damage, but nobody labelled it'],[7,'Missed a large, dark worn area'],[10,'Missed hollows the same colour as the dusty road']]);
+fetch('results.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+ const best=d.at_chosen_threshold;
+ const rows=[...d.at_other_thresholds,best].filter(r=>r.precision!==null).sort((a,b)=>a.threshold-b.threshold);
+ const s=$('sure');
+ const pct=x=>Math.round(x*100)+'%';
+ const draw=()=>{
+  const r=rows[s.value];
+  $('val').textContent=r.threshold.toFixed(2)+(r===best?' (chosen)':'');
+  s.setAttribute('aria-valuetext',r.threshold.toFixed(2));
+  $('say').textContent=`It finds ${r.correct_detections.toLocaleString('en')} of ${d.potholes} labelled potholes and raises ${r.false_detections.toLocaleString('en')} false alarms.`;
+  $('pn').textContent=pct(r.precision);$('pf').style.width=r.precision*100+'%';
+  $('rn').textContent=pct(r.recall);$('rf').style.width=r.recall*100+'%';
+ };
+ s.max=rows.length-1;s.value=rows.indexOf(best);s.disabled=false;s.oninput=draw;draw();
+}).catch(e=>console.error('Could not load results.json',e));
+}
+</script>
+</body>
+</html>

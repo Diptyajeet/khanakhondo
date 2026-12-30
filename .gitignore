@@ -46,3 +46,6 @@ graph-cache/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Built website
+_site/
