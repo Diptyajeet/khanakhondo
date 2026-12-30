@@ -5,6 +5,14 @@
 Film a road from a phone, put its potholes on a map, and choose the smoother route
 instead of only the fastest one. The pilot area is Salt Lake, Kolkata.
 
+[![Website build](https://github.com/Diptyajeet/khanakhondo/actions/workflows/site.yml/badge.svg)](https://github.com/Diptyajeet/khanakhondo/actions/workflows/site.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+**Website: [diptyajeet.github.io/khanakhondo](https://diptyajeet.github.io/khanakhondo/)**
+
+The website presents the project and lets you explore the detector's measured
+results. It is not the pothole map or route planner, which come in later stages.
+
 > **Status: early development.** The first pothole detector is trained and measured
 > on public data. It is not accurate enough yet, and the map, app and routing are
 > not built.
@@ -54,7 +62,8 @@ The [results page](docs/results.md) has the full numbers, error breakdown and ex
 
 ## Planned architecture
 
-Only the training and evaluation code in `ml/` exists today.
+None of this app exists yet. Today the repo holds the training and evaluation code in
+`ml/` and the project website in `site/`.
 
 ```mermaid
 flowchart TD
@@ -95,6 +104,20 @@ python ml/scripts/evaluate.py --name my-run --choose-threshold
 The download is 527 MB and training took about an hour. See
 [ml/README.md](ml/README.md) for every command.
 
+## Website
+
+The site is one static page with no framework. `site/build.sh` combines it with the
+measured numbers and example images from `docs/results/`, so the slider always shows
+the committed results. To preview it, run this in Git Bash, macOS or Linux:
+
+```bash
+bash site/build.sh
+python -m http.server 8000 --directory _site
+```
+
+Then open <http://localhost:8000>. A push to `main` that changes the site or the results
+[publishes it](.github/workflows/site.yml) to GitHub Pages.
+
 ## Repository
 
 | Path | Contents |
@@ -103,6 +126,7 @@ The download is 527 MB and training took about an hour. See
 | [`docs/results.md`](docs/results.md) | Measured results, good examples and failures |
 | [`docs/decisions.md`](docs/decisions.md) | What was chosen, and why |
 | [`docs/filming-and-labelling-guide.md`](docs/filming-and-labelling-guide.md) | How the Kolkata test set will be made |
+| `site/` | The project website |
 | `apps/`, `services/` | Placeholders for later stages |
 
 Datasets, raw video and model weights are never committed.
